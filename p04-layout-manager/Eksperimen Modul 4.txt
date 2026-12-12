@@ -1,11 +1,11 @@
 Eksperimen Modul 4
 
 Praktikum 2:
-1. Susunan tombol yang semula dari kiri ke kanan, sekarang berada di tengah.Ketika ukuran window diperkecil, tombol-tombol akan turun dan menumpuk.
-2. Jumlah  barisnya menjadi 5, karena nilai rows yang diatur menjadi 0, jumlah baris tidak lagi ditentukan secara tetap.
-3. Lebar tombol melebar secara horizontal hingga menyentuh sisi kiri dan kanan window. Lalu dengan adanyan vertical strut menambahkan jarak antar field
+1. Deretan tombol yang tadinya mulai dari kiri sekarang ngumpul di tengah panel. Waktu jendela dikecilin, tombol yang udah gak muat pindah ke baris berikutnya, dan baris itu juga rata tengah. Di initComponents() yang berubah baris flowPanel.setLayout(new java.awt.FlowLayout(...)): FlowLayout.LEFT diganti FlowLayout.CENTER, sedangkan gap 8, 8 tetap.
+2. Terbentuk 5 baris. Karena Rows diisi 0, jumlah baris gak dikunci dan GridLayout ngitung sendiri dari jumlah tombol. Ada 9 tombol dibagi 2 kolom, hasilnya 4,5, jadi dibulatkan ke atas menjadi 5. Baris terakhir cuma berisi tombol 9.
+3. Sebelumnya lebar tombol beda-beda ngikutin panjang tulisannya. Setelah maximumSize lebarnya diisi 32767, semua tombol melebar penuh selebar panel jadi ukurannya sama. Vertical Strut bikin ada jarak kosong yang sama di antara tombol, jadi gak dempet.
 
 Praktikum 4:
-1. TIdak ada perubahan terlihan
-2. Isian form menempel pada bagian tengah window, berbeda dengan yang semula dapat menyesuaikan ukuran window.
-3. Komponen yang terpengaruh adalah alamat text area.
+1. Ternyata isian nama tetap ikut melebar, jadi gak kelihatan bedanya. Isian lain di kolom yang sama (kolom 1) masih punya Weight X 1.0, dan GridBagLayout memakai nilai Weight X terbesar di satu kolom buat nentuin kolom itu melebar atau gak. Kolom 1 tetap melebar, dan namaField masih punya Fill Horizontal, jadi tetap memenuhi selnya.
+2. Waktu di North, baris-baris form tetap di atas dan sisa ruang kosong ada di bawah. Setelah dipindah ke Center, formPanel dapat semua sisa tinggi, jadi baris-baris form turun ke tengah jendela dan ada ruang kosong di atas dan bawahnya.
+3. Bagian yang rusak duluan adalah bagian bawah form, yaitu isian alamat (Text Area) yang kepotong dan mengecil. Tanpa ukuran minimum, jendela bisa dikecilin lebih kecil dari ukuran yang dibutuhin form, jadi komponen ikut terjepit dan sebagian gak kelihatan.

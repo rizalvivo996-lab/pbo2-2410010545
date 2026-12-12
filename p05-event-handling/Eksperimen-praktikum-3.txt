@@ -1,3 +1,5 @@
-1. pesan tercetak 2 kali
-2. Karena program menunggu tombol keyboard dipencet maka terlambat dan bukan dilepas
-3. Keluarnya error Exception NumberFormatException
+Eksperimen Praktikum 3 (Konversi Suhu)
+
+1. Tiap kali pilihan di combo box diganti, "item berubah" kecetak 2 kali. Yang pertama buat pilihan lama yang dilepas (DESELECTED), yang kedua buat pilihan baru yang dipilih (SELECTED). Makanya di kode aslinya ada pengecekan ItemEvent.SELECTED biar konversi cuma jalan sekali.
+2. Soalnya keyPressed jalan pas tombol keyboard baru ditekan, waktu itu hurufnya belum masuk ke isian. Jadi getText() masih baca isi yang lama, dan hasilnya ketinggalan satu karakter. Kalau keyReleased, event-nya jalan setelah tombol dilepas dan hurufnya udah masuk, jadi hasilnya pas.
+3. Di jendela Output muncul error Exception in thread "AWT-EventQueue-0" java.lang.NumberFormatException: For input string: diikuti isi isiannya, contohnya "36ab", plus daftar baris pemanggilnya (stack trace). Error-nya dari Double.parseDouble di method konversi yang gak bisa ngubah huruf jadi angka. Karena gak ada catch, error-nya gak ditangani dan label hasil gak berubah, tapi jendelanya tetap kebuka.

@@ -1,10 +1,5 @@
-1. 2 kali. Karena selain fungsi akan dipanggil 2 kali, terkadang bisa mengkonsumsi tenaga device lebih tinggi atau boros.
-2. Berikut yang diubah:
-    - Diubah pada tab design: 
-    1. GridLayout kolom dari operator panel menjadi 5
-    2. Menambahkan button modulusButton
-    3. Menambahkan event ActionPerformed pada button
-    - Diubah pada tab source:
-    1. Menambahkan perhitungan modulus pada fungsi hitung
-    2. Memasukkan fungsi hitung pada event modulusTombol
-3. Karena adanya fungsi angka1Field.requestFocusInWindow(); yang dimana ketika tombol hapus diklik akan memfokuskan kursor ke field pertama
+Eksperimen Praktikum 4 (Kalkulator Sederhana)
+
+1. Pesan "kali" kecetak 2 kali tiap tombol x diklik. Di tombol itu sekarang ada dua listener: satu dari event handler GUI Builder di initComponents(), satu lagi dari lambda di konstruktor, dan dua-duanya dipanggil. Jadi satu tombol sebaiknya pakai satu cara aja, biar aksinya gak jalan dobel (hitung() kepanggil dua kali) dan gampang dicari kalau ada yang salah.
+2. Di tab Design: kolom GridLayout operatorPanel diubah dari 4 jadi 5, terus ditambah tombol baru modulusButton dengan teks %, lalu dibuatkan event actionPerformed lewat Events. Di tab Source: isi event handler modulusButton dengan hitung('%'), terus di method hitung ditambah case '%' -> a % b, dan pengecekan bagi nol juga berlaku buat %, jadi kondisinya (operator == '/' || operator == '%') && b == 0.
+3. Karena di akhir method hapus ada angka1Field.requestFocusInWindow(). Baris ini mindahin fokus ke isian angka pertama, jadi habis klik Hapus bisa langsung ngetik angka baru tanpa ngeklik isiannya dulu.
